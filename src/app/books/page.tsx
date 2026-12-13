@@ -10,6 +10,7 @@ import {
   books2023,
   books2022,
   books2021,
+  favoriteBooks,
   type Book,
 } from "@/data/books-complete";
 
@@ -94,11 +95,12 @@ function ReadCard({ book }: { book: Book }) {
       </div>
       <h3 className="bookcard__title">{title}</h3>
       <div className="bookcard__author">{book.author}</div>
-      <div className="bookcard__meta">
-        {book.rating !== null ? `${book.rating.toFixed(1)} ★` : "Read"}
-        {book.incomplete && <span className="bookcard__flag">Incomplete</span>}
-        {book.rereading && <span className="bookcard__flag">Reread</span>}
-      </div>
+      {(book.incomplete || book.rereading) && (
+        <div className="bookcard__meta">
+          {book.incomplete && <span className="bookcard__flag">Incomplete</span>}
+          {book.rereading && <span className="bookcard__flag">Reread</span>}
+        </div>
+      )}
     </article>
   );
 }
@@ -137,6 +139,21 @@ export default function BooksPage() {
           <div className="bookgrid bookgrid--reading">
             {reading.map((book) => (
               <ReadingCard book={book} key={book.title} />
+            ))}
+          </div>
+        </section>
+
+        <section className="section wrap books-favorites-section">
+          <div className="books-archive-head">
+            <div>
+              <span className="subhead">Favorites</span>
+              <h2>Books that stuck with me</h2>
+            </div>
+            <span className="books-count">{favoriteBooks.length} books</span>
+          </div>
+          <div className="bookgrid bookgrid--read">
+            {favoriteBooks.map((book) => (
+              <ReadCard book={book} key={`${book.title}-${book.year}`} />
             ))}
           </div>
         </section>
@@ -236,9 +253,10 @@ export default function BooksPage() {
 
         .bookgrid--reading,
         .bookgrid--read {
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(4, 1fr);
         }
 
+        .books-favorites-section,
         .books-read-section {
           padding-top: 0;
         }
@@ -327,7 +345,7 @@ export default function BooksPage() {
         }
 
         .bookcard__cover span {
-          font-size: clamp(20px, 2.2vw, 34px);
+          font-size: clamp(18px, 1.8vw, 28px);
           font-weight: 500;
           letter-spacing: 0;
           line-height: 0.96;
@@ -409,14 +427,14 @@ export default function BooksPage() {
         @media (max-width: 860px) {
           .bookgrid--reading,
           .bookgrid--read {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
           }
         }
 
         @media (max-width: 520px) {
           .bookgrid--reading,
           .bookgrid--read {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, 1fr);
           }
         }
 

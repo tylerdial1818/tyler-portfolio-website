@@ -266,33 +266,6 @@ export const books2021: Book[] = [
   { title: "Influence: The Psychology of Persuasion", author: "Robert Cialdini", rating: null, year: 2021, genre: 'nonfiction', category: 'psychology' }
 ];
 
-// Hall of Fame (UPDATED with new ratings)
-export const hallOfFameFiction: Book[] = [
-  { title: "Evenings and Weekends", author: "Oisín McKenna", rating: 4.8, year: 2026, genre: 'fiction', category: 'novel' },
-  { title: "A Visit From the Goon Squad", author: "Jennifer Egan", rating: 4.8, year: 2025, genre: 'fiction', category: 'novel' },
-  { title: "Demon Copperhead", author: "Barbara Kingsolver", rating: 4.8, year: 2024, genre: 'fiction', category: 'novel' },
-  { title: "The Kite Runner", author: "Khaled Hosseini", rating: 4.7, year: 2024, genre: 'fiction', category: 'novel' },
-  { title: "Frankenstein", author: "Mary Shelley", rating: 4.7, year: 2023, genre: 'fiction', category: 'classic' },
-  { title: "Freedom", author: "Jonathan Franzen", rating: 4.6, year: 2026, genre: 'fiction', category: 'novel' },
-  { title: "Hamlet", author: "William Shakespeare", rating: 4.6, year: 2025, genre: 'fiction', category: 'classic' },
-  { title: "The Bluest Eye", author: "Toni Morrison", rating: 4.6, year: 2024, genre: 'fiction', category: 'novel' },
-  { title: "Someone Who Will Love You in All Your Damaged Glory", author: "Raphael Bob-Waksberg", rating: 4.6, year: 2024, genre: 'fiction', category: 'short-stories' },
-  { title: "My Brilliant Friend", author: "Elena Ferrante", rating: 4.5, year: 2025, genre: 'fiction', category: 'novel' }
-];
-
-export const hallOfFameNonfiction: Book[] = [
-  { title: "The Will to Change", author: "Bell Hooks", rating: 5.0, year: 2023, genre: 'nonfiction', category: 'sociology' },
-  { title: "King: A Life", author: "Jonathan Eig", rating: 5.0, year: 2024, genre: 'nonfiction', category: 'biography' },
-  { title: "Four Thousand Weeks", author: "Oliver Burkeman", rating: 4.8, year: 2023, genre: 'nonfiction', category: 'philosophy' },
-  { title: "Finding Me", author: "Viola Davis", rating: 4.8, year: 2023, genre: 'nonfiction', category: 'memoir' },
-  { title: "Cultish", author: "Amanda Montell", rating: 4.8, year: 2023, genre: 'nonfiction', category: 'culture' },
-  { title: "Nexus", author: "Yuval Noah Harari", rating: 4.8, year: 2025, genre: 'nonfiction', category: 'history' },
-  { title: "The Righteous Mind", author: "Jonathan Haidt", rating: 4.7, year: 2024, genre: 'nonfiction', category: 'psychology' },
-  { title: "Between the World and Me", author: "Ta-Nehisi Coates", rating: 4.7, year: 2024, genre: 'nonfiction', category: 'essay' },
-  { title: "Trick Mirror", author: "Jia Tolentino", rating: 4.7, year: 2024, genre: 'nonfiction', category: 'essay' },
-  { title: "Determined", author: "Robert Sapolsky", rating: 4.7, year: 2024, genre: 'nonfiction', category: 'science' }
-];
-
 export const allBooks: Book[] = [
   ...books2026,
   ...books2025,
@@ -301,3 +274,38 @@ export const allBooks: Book[] = [
   ...books2022,
   ...books2021
 ];
+
+// Favorites: every book rated FAVORITE_MIN_RATING or higher, minus explicit
+// exclusions. Ratings drive this list but are never displayed on the site.
+export const FAVORITE_MIN_RATING = 4.5;
+
+const FAVORITE_EXCLUSIONS = new Set(["21 Lessons for the 21st Century"]);
+
+// Treat "Ages of American Capitalism (Pt. 4)" and a reread of the same title
+// as one book.
+function canonicalTitle(title: string): string {
+  return title.replace(/\s*\(.*?\)\s*/g, " ").trim().toLowerCase();
+}
+
+function buildFavorites(books: Book[]): Book[] {
+  const byTitle = new Map<string, Book>();
+  for (const book of books) {
+    if (book.rating === null || book.rating < FAVORITE_MIN_RATING) continue;
+    if (FAVORITE_EXCLUSIONS.has(book.title)) continue;
+    const key = canonicalTitle(book.title);
+    const existing = byTitle.get(key);
+    // Keep the highest-rated entry; on a tie keep the first read.
+    if (
+      !existing ||
+      book.rating! > existing.rating! ||
+      (book.rating === existing.rating && book.year < existing.year)
+    ) {
+      byTitle.set(key, book);
+    }
+  }
+  return [...byTitle.values()].sort(
+    (a, b) => b.rating! - a.rating! || b.year - a.year
+  );
+}
+
+export const favoriteBooks: Book[] = buildFavorites(allBooks);

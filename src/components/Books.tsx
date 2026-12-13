@@ -65,7 +65,6 @@ export default function Books() {
                     <div className="bookrow__t">{book.title}</div>
                     <div className="bookrow__a">{book.author}</div>
                   </div>
-                  <div className="bookrow__meta">{book.rating.toFixed(1)} ★</div>
                 </div>
               </Reveal>
             ))}
