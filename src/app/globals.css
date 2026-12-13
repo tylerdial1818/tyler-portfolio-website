@@ -33,6 +33,7 @@
 }
 
 :root {
+  --nav-h: 68px;
   --bg: #ffffff;
   --fg: #000000;
   --white: #ffffff;

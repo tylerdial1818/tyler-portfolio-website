@@ -13,7 +13,8 @@ Personal portfolio website for Tyler Dial — AI Engineer, Product Developer, an
 - **React:** 19.2.3
 - **Styling:** Tailwind CSS v4 (`@import "tailwindcss"` — no tailwind.config, uses `@theme inline` in globals.css)
 - **Animations:** Framer Motion 12 + custom requestAnimationFrame scroll animations
-- **Blog:** MDX via next-mdx-remote/rsc + gray-matter for frontmatter
+- **Writing:** lives on Substack; the homepage lists posts from `src/data/blog.ts` and `/blog` redirects there
+- **SEO:** metadata in `layout.tsx` + per-route `layout.tsx` files (via `src/lib/metadata.ts`), generated `opengraph-image`, `robots.ts`, `sitemap.ts`
 - **Fonts:** PP Neue Montreal (local, 4 weights) + Albert Sans & DM Sans (Google Fonts)
 
 ## Quick Reference
@@ -36,11 +37,12 @@ src/
 │   ├── about/page.tsx      # Standalone About page
 │   ├── projects/page.tsx   # Standalone Projects page
 │   ├── books/page.tsx      # Books page (tabbed: Hall of Fame, Academic, by year)
-│   └── blog/
-│       ├── page.tsx        # Blog index (server component)
-│       └── [slug]/page.tsx # Dynamic MDX blog posts (server component)
+│   ├── */layout.tsx        # Per-route metadata (pages are client components)
+│   ├── opengraph-image.tsx # Social share card (twitter-image re-exports it)
+│   └── robots.ts, sitemap.ts
 ├── components/             # React components (all "use client" unless noted)
 │   ├── Navigation.tsx      # Fixed nav with scroll-triggered reveal + route links
+│   ├── NavBackdrop.tsx     # Solid bar behind the nav; matches the section beneath it
 │   ├── ScrollLogo.tsx      # "Tyler Dial." shrinks from hero heading → nav logo on scroll
 │   ├── ScrollPortrait.tsx  # Portrait grows from small circle → full size on scroll
 │   ├── Hero.tsx            # Landing spacer + typed text + "AI for Humanity" heading
@@ -48,7 +50,7 @@ src/
 │   ├── Projects.tsx        # Selected Work section (dark theme)
 │   ├── About.tsx           # About section with skills table
 │   ├── Books.tsx           # Currently reading + recently read
-│   ├── Blog.tsx            # Recent blog posts list
+│   ├── Blog.tsx            # Recent writing (links to Substack)
 │   ├── CTA.tsx             # Connect section with LinkedIn + social links
 │   ├── Footer.tsx          # Copyright + live clock
 │   ├── FadeIn.tsx          # Framer Motion scroll-reveal wrapper (Intersection Observer)
@@ -59,11 +61,12 @@ src/
 ├── data/                   # Static data (no CMS/database)
 │   ├── projects.ts         # 4 featured projects with metrics + gradients
 │   ├── skills.ts           # Skill categories + marquee items
-│   ├── blog.ts             # Blog post metadata
+│   ├── blog.ts             # SUBSTACK_URL + posts shown on the homepage
 │   ├── books.ts            # Currently reading + recently read
 │   └── books-complete.ts   # Full reading history 2021–2026 (291 lines)
-├── content/blog/           # MDX blog posts (3 published)
-└── lib/mdx.ts              # MDX file loading + frontmatter parsing
+└── lib/
+    ├── site.ts             # Site URL, title, description, route list
+    └── metadata.ts         # routeMetadata() helper for per-route layouts
 ```
 
 ## Architecture & Patterns
@@ -103,14 +106,13 @@ Sections alternate between light and dark themes:
 ### Component Conventions
 
 - All interactive components are `"use client"`
-- Blog pages (`/blog`, `/blog/[slug]`) are server components
 - `FadeIn.tsx` (exported as `Reveal`) wraps content for scroll-triggered fade-in via Framer Motion `useInView`
 - Navigation uses `Link` from `next/link` for route links, `button` + `scrollIntoView` for same-page scroll targets
 - Page padding uses `clamp(2rem, 7vw, 7rem)` stored as `const px` in each section component
 
 ### Data Layer
 
-All data is static TypeScript files in `src/data/`. No CMS, no database, no API routes. Blog content is MDX files in `src/content/blog/` parsed at build time.
+All data is static TypeScript files in `src/data/`. No CMS, no database, no API routes. Writing is hosted on Substack.
 
 ### Homepage z-index Stacking
 
@@ -119,6 +121,7 @@ The homepage has a layered z-index system for the scroll animations:
 | Element | z-index | Notes |
 |---------|---------|-------|
 | Navigation bar | 100 | Always on top |
+| NavBackdrop | 99 | Fades in once the logo has docked |
 | ScrollLogo | 101 | Above nav during animation |
 | ScrollPortrait | 99 → 10 | Drops after animation so sections cover it |
 | Post-hero sections wrapper | 20 | Covers the fixed portrait as they scroll up |
@@ -144,10 +147,8 @@ The homepage has a layered z-index system for the scroll animations:
 ### Adding a new project
 Edit `src/data/projects.ts` — add a `Project` object with title, tags, desc, metric, metricLabel, gradient.
 
-### Adding a blog post
-1. Create `src/content/blog/your-slug.mdx` with frontmatter (title, date, tag, description, published)
-2. Add metadata to `src/data/blog.ts`
-3. `published: true` in frontmatter gates visibility
+### Adding a writing link
+Publish on Substack, then add the post's title, date and URL to `src/data/blog.ts`.
 
 ### Adding a book
 Edit `src/data/books.ts` (for homepage display) or `src/data/books-complete.ts` (for the full books page).
