@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import NavBackdrop from "./NavBackdrop";
+import { SUBSTACK_URL } from "@/data/blog";
 
 const NAV_LINKS = [
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
-  { label: "Writing", href: "/blog" },
+  { label: "Writing", href: SUBSTACK_URL },
   { label: "Books", href: "/books" },
   { label: "Connect", href: "/connect" },
 ];
@@ -19,6 +21,8 @@ export default function Navigation() {
 
   return (
     <>
+      {/* Homepage: wait until ScrollLogo has docked into the nav (60% vh). */}
+      <NavBackdrop revealAt={isHome ? 0.6 : 0.02} />
       <nav
         aria-label="Primary navigation"
         style={{
@@ -64,9 +68,9 @@ export default function Navigation() {
           }}
         >
           {NAV_LINKS.map((link) => (
-            <Link className="nav-a" href={link.href} key={link.label}>
+            <NavLink className="nav-a" href={link.href} key={link.label}>
               {link.label}
-            </Link>
+            </NavLink>
           ))}
         </div>
 
@@ -135,7 +139,7 @@ export default function Navigation() {
         }}
       >
         {NAV_LINKS.map((link) => (
-          <Link
+          <NavLink
             href={link.href}
             key={link.label}
             onClick={() => setMenuOpen(false)}
@@ -146,9 +150,33 @@ export default function Navigation() {
             }}
           >
             {link.label}
-          </Link>
+          </NavLink>
         ))}
       </div>
     </>
+  );
+}
+
+interface NavLinkProps {
+  children: React.ReactNode;
+  className?: string;
+  href: string;
+  onClick?: () => void;
+  style?: React.CSSProperties;
+}
+
+/** Internal routes use next/link; external URLs open in a new tab. */
+function NavLink({ href, children, ...rest }: NavLinkProps) {
+  if (href.startsWith("http")) {
+    return (
+      <a href={href} rel="noopener noreferrer" target="_blank" {...rest}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} {...rest}>
+      {children}
+    </Link>
   );
 }
