@@ -92,7 +92,7 @@ export const books2025: Book[] = [
   { title: "Hamlet", author: "William Shakespeare", rating: 4.6, year: 2025, genre: 'fiction', category: 'classic', coverUrl: "https://covers.openlibrary.org/b/id/8281954-L.jpg" }
 ];
 
-// 2024 Books (UPDATED: King: A Life is now 5.0, 21 Lessons is now 4.5)
+// 2024 Books
 export const books2024: Book[] = [
   { title: "Dune", author: "Frank Herbert", rating: 4.4, year: 2024, genre: 'fiction', category: 'science-fiction', coverUrl: "https://covers.openlibrary.org/b/id/11481354-L.jpg" },
   { title: "Dune Messiah", author: "Frank Herbert", rating: 4.1, year: 2024, genre: 'fiction', category: 'science-fiction', coverUrl: "https://covers.openlibrary.org/b/id/980253-L.jpg" },
@@ -125,7 +125,7 @@ export const books2024: Book[] = [
   { title: "So Good They Can't Ignore You", author: "Cal Newport", rating: 4.5, year: 2024, genre: 'nonfiction', category: 'career', coverUrl: "https://covers.openlibrary.org/b/id/9215292-L.jpg" },
   { title: "Manufacturing Consent", author: "Noam Chomsky", rating: 4.6, year: 2024, genre: 'nonfiction', category: 'politics', coverUrl: "https://covers.openlibrary.org/b/id/7900362-L.jpg" },
   { title: "Trick Mirror", author: "Jia Tolentino", rating: 4.7, year: 2024, genre: 'nonfiction', category: 'essay', coverUrl: "https://covers.openlibrary.org/b/id/8755868-L.jpg" },
-  { title: "The Coddling of the American Mind", author: "Jonathan Haidt & Greg Lukianoff", rating: 4.5, year: 2024, genre: 'nonfiction', category: 'psychology', coverUrl: "https://covers.openlibrary.org/b/id/10138103-L.jpg" },
+  { title: "The Coddling of the American Mind", author: "Jonathan Haidt & Greg Lukianoff", rating: 3.9, year: 2024, genre: 'nonfiction', category: 'psychology', coverUrl: "https://covers.openlibrary.org/b/id/10138103-L.jpg" },
   { title: "Aristotle's Way", author: "Edith Hall", rating: 3.2, year: 2024, genre: 'nonfiction', category: 'philosophy', incomplete: true, coverUrl: "https://covers.openlibrary.org/b/id/11555446-L.jpg" },
   { title: "A Fever In The Heartland", author: "Timothy Egan", rating: 4.3, year: 2024, genre: 'nonfiction', category: 'history' },
   { title: "Determined", author: "Robert Sapolsky", rating: 4.7, year: 2024, genre: 'nonfiction', category: 'science', coverUrl: "https://covers.openlibrary.org/b/id/14049171-L.jpg" },
@@ -163,7 +163,7 @@ export const books2024: Book[] = [
   { title: "Promised Land", author: "Barack Obama", rating: 4.5, year: 2024, genre: 'nonfiction', category: 'memoir', coverUrl: "https://covers.openlibrary.org/b/id/10449357-L.jpg" },
   { title: "Inferential Statistics as Descriptive Statistics", author: "Valentin Amrhein", rating: 3.7, year: 2024, genre: 'academic', category: 'paper' },
   { title: "The Storm Before the Storm", author: "Mike Duncan", rating: 4.0, year: 2024, genre: 'nonfiction', category: 'history', incomplete: true, coverUrl: "https://covers.openlibrary.org/b/id/10092515-L.jpg" },
-  { title: "21 Lessons for the 21st Century", author: "Yuval Noah Harari", rating: 4.5, year: 2024, genre: 'nonfiction', category: 'philosophy', coverUrl: "https://covers.openlibrary.org/b/id/10108277-L.jpg" },
+  { title: "21 Lessons for the 21st Century", author: "Yuval Noah Harari", rating: 3.9, year: 2024, genre: 'nonfiction', category: 'philosophy', coverUrl: "https://covers.openlibrary.org/b/id/10108277-L.jpg" },
   { title: "For Small Creatures Such as We", author: "Sasha Sagan", rating: 4.4, year: 2024, genre: 'nonfiction', category: 'philosophy', coverUrl: "https://covers.openlibrary.org/b/id/11219308-L.jpg" },
   { title: "Everyone Who Was Gone is Here", author: "Jonathan Blitzer", rating: 4.7, year: 2024, genre: 'nonfiction', category: 'journalism', coverUrl: "https://covers.openlibrary.org/b/id/14621248-L.jpg" },
   { title: "Media Control", author: "Noam Chomsky", rating: 3.8, year: 2024, genre: 'nonfiction', category: 'politics', coverUrl: "https://covers.openlibrary.org/b/id/936145-L.jpg" },
@@ -207,14 +207,14 @@ export const books2023: Book[] = [
   { title: "Finding Me", author: "Viola Davis", rating: 4.8, year: 2023, genre: 'nonfiction', category: 'memoir', coverUrl: "https://covers.openlibrary.org/b/id/12881450-L.jpg" },
   { title: "Cultish", author: "Amanda Montell", rating: 4.8, year: 2023, genre: 'nonfiction', category: 'culture', coverUrl: "https://covers.openlibrary.org/b/id/10736970-L.jpg" },
   { title: "The Will to Change", author: "Bell Hooks", rating: 5.0, year: 2023, genre: 'nonfiction', category: 'sociology', coverUrl: "https://covers.openlibrary.org/b/id/477610-L.jpg" },
-  { title: "Untamed", author: "Glennon Doyle", rating: 4.7, year: 2023, genre: 'nonfiction', category: 'memoir', coverUrl: "https://covers.openlibrary.org/b/id/9295686-L.jpg" },
-  { title: "Sapiens", author: "Yuval Noah Harari", rating: 4.5, year: 2023, genre: 'nonfiction', category: 'history', coverUrl: "https://covers.openlibrary.org/b/id/8634250-L.jpg" },
+  { title: "Untamed", author: "Glennon Doyle", rating: 3.9, year: 2023, genre: 'nonfiction', category: 'memoir', coverUrl: "https://covers.openlibrary.org/b/id/9295686-L.jpg" },
+  { title: "Sapiens", author: "Yuval Noah Harari", rating: 3.9, year: 2023, genre: 'nonfiction', category: 'history', coverUrl: "https://covers.openlibrary.org/b/id/8634250-L.jpg" },
   { title: "Blood Meridian", author: "Cormac McCarthy", rating: 3.6, year: 2023, genre: 'fiction', category: 'novel', coverUrl: "https://covers.openlibrary.org/b/id/419991-L.jpg" },
   { title: "Debt", author: "David Graeber", rating: 4.1, year: 2023, genre: 'nonfiction', category: 'economics', coverUrl: "https://covers.openlibrary.org/b/id/6299464-L.jpg" },
-  { title: "The Antidote", author: "Oliver Burkeman", rating: 4.6, year: 2023, genre: 'nonfiction', category: 'philosophy', coverUrl: "https://covers.openlibrary.org/b/id/8089907-L.jpg" },
+  { title: "The Antidote", author: "Oliver Burkeman", rating: 3.9, year: 2023, genre: 'nonfiction', category: 'philosophy', coverUrl: "https://covers.openlibrary.org/b/id/8089907-L.jpg" },
   { title: "Building a Second Brain", author: "Tiago Forte", rating: 3.7, year: 2023, genre: 'nonfiction', category: 'productivity', coverUrl: "https://covers.openlibrary.org/b/id/12372866-L.jpg" },
   { title: "The Road", author: "Cormac McCarthy", rating: 4.2, year: 2023, genre: 'fiction', category: 'novel', coverUrl: "https://covers.openlibrary.org/b/id/198120-L.jpg" },
-  { title: "Behind the Beautiful Forevers", author: "Katherine Boo", rating: 4.7, year: 2023, genre: 'nonfiction', category: 'journalism', coverUrl: "https://covers.openlibrary.org/b/id/7166857-L.jpg" },
+  { title: "Behind the Beautiful Forevers", author: "Katherine Boo", rating: 3.9, year: 2023, genre: 'nonfiction', category: 'journalism', coverUrl: "https://covers.openlibrary.org/b/id/7166857-L.jpg" },
   { title: "The Shock Doctrine", author: "Naomi Klein", rating: 4.3, year: 2023, genre: 'nonfiction', category: 'politics', coverUrl: "https://covers.openlibrary.org/b/id/12586592-L.jpg" },
   { title: "Siddhartha", author: "Hermann Hesse", rating: 3.8, year: 2023, genre: 'fiction', category: 'classic', coverUrl: "https://covers.openlibrary.org/b/id/6562535-L.jpg" },
   { title: "Women and Power", author: "Mary Beard", rating: 3.9, year: 2023, genre: 'nonfiction', category: 'history', coverUrl: "https://covers.openlibrary.org/b/id/10153815-L.jpg" },
@@ -275,11 +275,9 @@ export const allBooks: Book[] = [
   ...books2021
 ];
 
-// Favorites: every book rated FAVORITE_MIN_RATING or higher, minus explicit
-// exclusions. Ratings drive this list but are never displayed on the site.
+// Favorites: every book rated FAVORITE_MIN_RATING or higher. Ratings drive
+// this list but are never displayed on the site.
 export const FAVORITE_MIN_RATING = 4.5;
-
-const FAVORITE_EXCLUSIONS = new Set(["21 Lessons for the 21st Century"]);
 
 // Treat "Ages of American Capitalism (Pt. 4)" and a reread of the same title
 // as one book.
@@ -291,7 +289,6 @@ function buildFavorites(books: Book[]): Book[] {
   const byTitle = new Map<string, Book>();
   for (const book of books) {
     if (book.rating === null || book.rating < FAVORITE_MIN_RATING) continue;
-    if (FAVORITE_EXCLUSIONS.has(book.title)) continue;
     const key = canonicalTitle(book.title);
     const existing = byTitle.get(key);
     // Keep the highest-rated entry; on a tie keep the first read.
